@@ -1,0 +1,11 @@
+# Habilita o motor de reescrita
+RewriteEngine On
+
+# 1. Redirecionar 'cadastro' para 'cadastro.php'
+# Esta regra reescreve a URL se o arquivo não for encontrado.
+# Exemplo: Se o usuário digitar /cadastro, ele internamente é tratado como /cadastro.php
+RewriteRule ^cadastro$ cadastro.php [L]
+
+# 2. Permite que as URLs com parâmetros (status=sucesso) funcionem
+# Se o usuário tentar acessar /cadastro?status=sucesso, esta regra mantém o parâmetro.
+RewriteRule ^cadastro/?$ cadastro.php [L,QSA]
